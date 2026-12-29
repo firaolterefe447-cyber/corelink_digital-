@@ -10,6 +10,18 @@ def index(request):
 def services(request):
     return render(request, 'core/services.html')
 
+def service_social(request):
+    return render(request, 'core/service_social.html')
+
+def service_ads(request):
+    return render(request, 'core/service_ads.html')
+
+def service_seo(request):
+    return render(request, 'core/service_seo.html')
+
+def service_sales(request):
+    return render(request, 'core/service_sales.html')
+
 def about(request):
     return render(request, 'core/about.html')
 
