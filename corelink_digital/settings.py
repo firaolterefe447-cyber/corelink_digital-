@@ -10,6 +10,7 @@ For the full list of settings and their values, see
 https://docs.djangoproject.com/en/5.0/ref/settings/
 """
 
+import os
 from pathlib import Path
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
@@ -23,9 +24,9 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = "django-insecure-1%ojkfk!z0g8!g08w6j8y^c9q6g2l%7fk%4ws^rs6!o_@xnqln"
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = False
+DEBUG = os.getenv("DEBUG", "True").lower() == "true"
 
-ALLOWED_HOSTS = ['digital.corelink.et', 'www.digital.corelink.et', 'localhost']
+ALLOWED_HOSTS = ['digital.corelink.et', 'www.digital.corelink.et', 'localhost', '127.0.0.1']
 
 
 # Application definition
@@ -74,17 +75,25 @@ WSGI_APPLICATION = "corelink_digital.wsgi.application"
 
 # Database
 # https://docs.djangoproject.com/en/5.0/ref/settings/#databases
-
-DATABASES = {
-    "default": {
-        "ENGINE": "django.db.backends.postgresql",
-        "NAME": "corelink_digital_db",
-        "USER": "corelink_studioadmin",
-        "PASSWORD": "studioadmin7744$$@@*",
-        "HOST": "localhost",
-        "PORT": "5432",
+# Use SQLite for local development, PostgreSQL for production
+if DEBUG:
+    DATABASES = {
+        "default": {
+            "ENGINE": "django.db.backends.sqlite3",
+            "NAME": BASE_DIR / "db.sqlite3",
+        }
     }
-}
+else:
+    DATABASES = {
+        "default": {
+            "ENGINE": "django.db.backends.postgresql",
+            "NAME": "corelink_digital_db",
+            "USER": "corelink_studioadmin",
+            "PASSWORD": "studioadmin7744$$@@*",
+            "HOST": "localhost",
+            "PORT": "5432",
+        }
+    }
 
 
 # Password validation
@@ -122,11 +131,15 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/5.0/howto/static-files/
 
 STATIC_URL = "/static/"
-STATIC_ROOT = "/home/corelink/digital.corelink.et/static"
+STATIC_ROOT = BASE_DIR / "staticfiles"
 
 # Media files (User uploaded content)
 MEDIA_URL = "/media/"
-MEDIA_ROOT = BASE_DIR / "media"
+# Media path - local for development, production for deployment
+if DEBUG:
+    MEDIA_ROOT = BASE_DIR / "media"
+else:
+    MEDIA_ROOT = "/home/corelink/digital.corelink.et/media"
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.0/ref/settings/#default-auto-field
