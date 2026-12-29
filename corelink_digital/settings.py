@@ -23,9 +23,9 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = "django-insecure-1%ojkfk!z0g8!g08w6j8y^c9q6g2l%7fk%4ws^rs6!o_@xnqln"
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = False
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ['digital.corelink.et', 'www.digital.corelink.et', 'localhost']
 
 
 # Application definition
@@ -77,8 +77,12 @@ WSGI_APPLICATION = "corelink_digital.wsgi.application"
 
 DATABASES = {
     "default": {
-        "ENGINE": "django.db.backends.sqlite3",
-        "NAME": BASE_DIR / "db.sqlite3",
+        "ENGINE": "django.db.backends.postgresql",
+        "NAME": "corelink_digital",
+        "USER": "corelink_digitaladmin",
+        "PASSWORD": "corelink_digitaladmin",
+        "HOST": "localhost",
+        "PORT": "5432",
     }
 }
 
