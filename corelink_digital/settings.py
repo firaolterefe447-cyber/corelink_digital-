@@ -81,7 +81,7 @@ DATABASES = {
         "NAME": "corelink_digital",
         "USER": "corelink_studioadmin",
         "PASSWORD": "studioadmin7744$$@@*",
-        "HOST": "127.0.0.1",
+        "HOST": "localhost",
         "PORT": "5432",
     }
 }
