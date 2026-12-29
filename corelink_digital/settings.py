@@ -12,6 +12,10 @@ https://docs.djangoproject.com/en/5.0/ref/settings/
 
 import os
 from pathlib import Path
+from dotenv import load_dotenv
+
+# Load environment variables from .env file
+load_dotenv()
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -21,12 +25,12 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/5.0/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = "django-insecure-1%ojkfk!z0g8!g08w6j8y^c9q6g2l%7fk%4ws^rs6!o_@xnqln"
+SECRET_KEY = os.getenv("SECRET_KEY", "django-insecure-1%ojkfk!z0g8!g08w6j8y^c9q6g2l%7fk%4ws^rs6!o_@xnqln")
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = os.getenv("DEBUG", "True").lower() == "true"
 
-ALLOWED_HOSTS = ['digital.corelink.et', 'www.digital.corelink.et', 'localhost', '127.0.0.1']
+ALLOWED_HOSTS = os.getenv("ALLOWED_HOSTS", "digital.corelink.et,www.digital.corelink.et,localhost,127.0.0.1").split(",")
 
 
 # Application definition
@@ -87,11 +91,11 @@ else:
     DATABASES = {
         "default": {
             "ENGINE": "django.db.backends.postgresql",
-            "NAME": "corelink_digital_db",
-            "USER": "corelink_studioadmin",
-            "PASSWORD": "studioadmin7744$$@@*",
-            "HOST": "localhost",
-            "PORT": "5432",
+            "NAME": os.getenv("DB_NAME", "corelink_digital_db"),
+            "USER": os.getenv("DB_USER", "corelink_studioadmin"),
+            "PASSWORD": os.getenv("DB_PASSWORD", "studioadmin7744$$@@*"),
+            "HOST": os.getenv("DB_HOST", "localhost"),
+            "PORT": os.getenv("DB_PORT", "5432"),
         }
     }
 
