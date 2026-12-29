@@ -78,7 +78,7 @@ WSGI_APPLICATION = "corelink_digital.wsgi.application"
 DATABASES = {
     "default": {
         "ENGINE": "django.db.backends.postgresql",
-        "NAME": "corelink_digital",
+        "NAME": "corelink_digital_db",
         "USER": "corelink_studioadmin",
         "PASSWORD": "studioadmin7744$$@@*",
         "HOST": "localhost",
