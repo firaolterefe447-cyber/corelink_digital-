@@ -79,8 +79,8 @@ DATABASES = {
     "default": {
         "ENGINE": "django.db.backends.postgresql",
         "NAME": "corelink_digital",
-        "USER": "corelink_digitaladmin",
-        "PASSWORD": "corelink_digitaladmin",
+        "USER": "corelink_studioadmin",
+        "PASSWORD": "studioadmin7744$$@@*",
         "HOST": "127.0.0.1",
         "PORT": "5432",
     }
