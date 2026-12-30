@@ -1,109 +1,227 @@
-{% load static %}
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CoreLink Digital | Join Talent Pool</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+{% load static %}<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Join the CoreLink Digital talent network: social media managers, digital marketers and other digital specialists.">
+<meta name="theme-color" content="#04352F">
+<title>Join the Talent Pool | CoreLink Digital</title>
+<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAMAAAD04JH5AAABgFBMVEVXqJdppZyq5Nlq07dErJLV6uhR47eF7tI0pot56MiGx7qX49JJenZ3ybda8MSKtrA/Pz85amgl2J1BhHt//3+VrasAVQAAqlVqtGqRxbkzZmYpYV02hHkA/380/8BQf3tRgHxBiX1mzJl93MYAAAACx4sC15QBl3IBh2oCuIMBp3oBZ1cD9KkCWE4CeWID66IC45wBc13+/v4BTUgBsn4ErYBw88tVqqp///9/f381x5o/f38xt5Ey56zR+fcydmwA//9//7+z9OgkZV0wqYk11aOq//8AVVUsh3Mr9LM/v39w6sYAfwAol3w/v79VVVV/v7+Q6dInaGJM57eS89mqqqoIbmEodmstk3xV/6q56OQAPz9YiYVW6LkA/6o5zaA//79Kg3xViYJRmItNp5JK2a1klo+rx8iz1dKk59mq/6rw/f8Afz8Af387eHFDeXNRioVbxqpMyKZZ2LJwmpdoopdp6sKUt7aQ1MiK2cmm2NGr6+AA/wAyamYqh3UumoHxp/yuAAAAgHRSTlOgZTqh0hzajNyaVlKUdNBGBLX/tAIvAwMDLAXcuwL/fHfHBXYA/v7+/v7+/v7+/v7+/gf9/v6UAwIC7QTs+y/PAQRL8ubzAwPY/ASvAvYEAwRy7OluA/7u3AMvBG/TA/AEloeSr+pqJR1SAyMEAresq7XZy1BUxzJQaDRMAdDx6PlTzfgAAAo8SURBVHjarZuJV9u4FofDTqGdTmde5828fbmOHRs7iZKQBEgISSllLwzQgVIoUMrSDVq6b//6SHbsyLYkW4Z7ToGeOP59urq6lqWrFCSwytTcF+cvVG8Or62NytoKNNx7pWTF0emS/ftZc210vn+2Njs7Im3/WoFyMgB0Okd+1ddGf+hPINy22YGOvhQAIm1H3aP9teTiIyPZkQHYbCQAqOzY6o9myT0Sq+OvXoMFBNIApwtYfo2o57LZbDahOvnmD2ihArIAFSxfH62N5Bz1ZASuPiCQBKj8E6A578q3LZG8rX8X5ADQJm69LZ9c3/1Wrr8e0I8GKNvy2ZxtCQk8/VoTpkAKAO0AGqhl0yH9rLx8NjfbhApIAeDmNx9lc239RARZSn8t1P4IgDlA12ppbLmOySFkaf0BeAwyAGgB6o9y6XSAICcBQOuPzKNNJAOwDrAyne6YrBNocfKlefSFoc8HuAto/ieFCRAjFLIB+Vz2HQoHoAhgCp69SSscAD9C1k1y7WTv+6w9fnO/c/R5AEvQfYj1FRqBCyAyVz+UgMQAc/B5WlECAAGEXGz1dJqRgIQAczC8qygMAm4kMMRd/XQuXVvjtZ8NcB9WxhSFTRCvH6iL8HdqzATAB3gMw2PFDAcgEIwhjlwuKJ/OXoOdhgTAfTgZy2QyCpcgjJDLcv5j68+jHQTxAdbhM26/nyAGQtjcS/t5A5ANsA51R98HECJIxxIn9ntgBhQB8BdArzMOQBQCByJwzWGdPwAYAGgcnXv60QTRNt2EU5AA+BV6lOIVEkyvcBMQE6ACJxN6ERubQBqhFq3vA6gA6tWxUQTKpQiuwRySASjDeVFvExSLbIT4DEq6B/4aqU8DVOFjRtcjCeIg2Je9QQtVkACoAprQPStSsagoUhDtKw7FCSgMUIYeXaUAPB8oPBPIK0pkAggClGH4jtoBwAgZ2hSR0cJtm/4MSyAD0HiBR4AfgB6OUQhBmz6B/4EUQBmGSqrqI/DFgSTB/wUzACYAaqBeNQSQ8XdDfIQemAM5gHG4oasqAyERQQ+KkQB8APiReUdlAIQCIRoBX/Em4gnMAFiCIdcBYQI5L2SU1/ESQCAGelWVTZBhGkecfLJbJ291cgCb8EFXeQQhF/gIMt6v9ge7TTyrlAV4AU9UlUvAQcAQ7X+0jZ3I6dsAFehb1DQBAa8jwjYWNwH6AMahS9UiCIo8N1yu/e0uQL2aFiQIIeiZSIT+ZvQMiAFQga1FTQsh6GErihle13E4JwCYc3ogDgE/IDHaOZL2vwPwCzzROhbRD6WSzkTQMz2IWoSXAcB5c1GLTxDyQ4lYceIjyOQ/GqAC3ZomSVByjejrJT3zegtmECQDwINQExGoQgIir08kdL8DMOMLAQYArx+84Uncn1SfBCH6Q4siEDFMnNd9WyCyAPh9+JulWZEEHAa7+ZuQ3FJV+E2zsGmJEEjvJ4t+D+A+3GQBcBD8DKXz5uWaTwDG4a0NwGBQOQw2hapnej9A0sHnA+jS2PpcApuhNPERXSL4aYCU6wEJhtLgjSuRtwEOLEtAoPHlG3AVAA8hZYkJggylwSEsP47gSiz13A/AQegwlHo/kNZfkbwNcGAFTeOZupi6Wvk2QD4egfo99QmcvkfV9TKxKrqKUWAZVgwn4NZvEXlUHZ+h7/D8cv7AANtWPm9ZEQyevDP0UPfNt11dXUPHtvhM+VLPgreWYTAJKITFVB1goVx9iL/S93Zv8kH7AuvbvRQZE5d4HK/DTQyAjeUGV/4Jbv1MpYJdj56+XDU6ls/nCV03pqsk9sDxA/teG5bFccMTfP9fKmTJ7fgAX2uanrgDTQiHMWEygAYgB8DY2GB1hNY7RFbRq/j2n/ZannpbP+96SSUhgpLNiOAf7j03Ngy3Va789y7y8ohw3x+dtcyOvNFpvhulNxJNDMmk9GDDoI0C+Jay086y3XpTqK9qOr44yZtRGS4sw2/O3Q2t9xMJbyyP9m15jvvdTK33dsu+GzsvJn0PjJDh23/rQvAcIRL5q4ZQ35sm3OmOvzxGvx3fCwMYVqqPzPZw829OmmZI3wo2v03wQTYOUvbyQFj/QRf5AA+941eGWN8/XZyQ7QX79fxogwovu/k/b5Hl84fY+62AvBGKPv90FRPIrxHBS1rBMK0D5DT/vev92Pq6PhZzmdy3RHOxQYsQ91dx76OullkI67P8Ty/l9Eut0xEAkgxNz4zJTzirIrv5BUb35wXtd3YZpFYqU85K8b7h6f9M3I9D2et9fvoJtt/RL+K12i8VKYAq9K1S+mX4G6BXXvMj9dXg0jZeLX+BpIJwGfbbWmdO9N/+ahaC/g8GYCj+qCXMntgvzN5queOCM/wX/ubTjnwCB+B1W7Jl2JBZrP4RtkkUvMT6ePds77L6ivLTityeUWMGfTXNSQTVqq/7+R0giAClTTAls2e0DLfN1hFU1uHZZIHXfuYTgK1v75tNyWzb4TjchuqvcEz0C8z2izJAGECZ3oqTEgP1A9D3tcB0QGQKDu9lpA+fxSBI+fWRr/0+AP9EneuADLWbGWfziAZAM+hlgeuAmAD0dmruUXRSpgGWIWVyHJAPAAT1SywHYIJ37Bo+3vb9UavABshHOKBUYjmAEMzDDoofA7cC+pcAcDfTswMRKZGuH7htcvQ7r23SAKSO5HE8gHH4twAgzwZQeTFAVbKsCRMS3QW3TH4PcJ4DbYBSkQ+Qrp2IhoIHgKdFfy8IuoCdhlwAXQCQq4nmqalOCPS1ClFdwA1CkQfSpKDzNA7AanwALTQZ40ahTcBPyikqDQsB/I8CiWFgV731c5MyHYRfgwDmJQAC5bjvost6H8J1MxKAnwgEfUAAcGE3e55K1xFdmJFdIDEfCBQejnAKy1IQDAKTMx3jAPAnBIHaR3y6Z0kcA3hiagoAgkt3Ubkw5APm8QIaALugxYmBcC4MdwKjvMMHkCYHLMQHHPBCgSkKgjwzFajeVqaIwGaoMco7fI/jZXQrMgi4BJGd4KTEuyIAZ0rC7YMIgAgCNykLj/mUSSeYXBdw+kDkg2BtfGiWGKgr/hH+wyMITwrCycCLA27VYSglBiur7XzIBciLhyLlAy4BOeuBBAD40zMRQV4cBhGjkVHsHipuxwTX2S+njHzISIh6tA98xw3C5f2YbtssiANR8Eyg8gHPCTX61Z1xwAG9gItV6TCgV8piEEwJz5jMwBFriSgiHcgQdJIy+5QNXiPcbgnjUOiDUiYGwX3hOSO8Stq3ZyQnKDErD+lzD25K5B71Gscrla/ECFqMjMQt0Mfz1FPxYTcyVt9fbxlxfMAKRR6Cy9BOyqLzhmSfrG970jAYg5H7XGAWITIJ+u3id/GJS7s6/v3+JN4xMQzW7EA4HHVxEWp6nryPRR16rS6Tn8cX+/R+ZT6fD+0asXzAPyTgHADoQdVGjHPH5XEnJn57+3Tv7L+Ttt3r2B+Off8+ODh4x7OJjo0FbHca2y7+OXbYDet/AlLVUz3QYvPLAAAAAElFTkSuQmCC">
 <style>
-*{box-sizing:border-box;margin:0;padding:0}body{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;background:linear-gradient(135deg,#04483F 0,#10B981 100%);min-height:100vh;color:#1a1a2e;line-height:1.6}.container{max-width:700px;margin:0 auto;padding:40px 20px}.form-wrapper{background:#fff;border-radius:24px;box-shadow:0 20px 60px rgba(0,0,0,.3),0 8px 20px rgba(0,0,0,.15);overflow:hidden}.header{background:linear-gradient(135deg,#04483F 0,#10B981 100%);padding:40px;text-align:center}.logo{width:64px;height:64px;margin:0 auto 20px}.logo svg{width:100%;height:100%}.header h1{font-size:28px;font-weight:800;margin:0 0 8px;color:#fff;letter-spacing:-.3px}.header p{margin:0;opacity:.95;font-size:14px;color:#fff;font-weight:400}.tagline{font-size:13px;color:rgba(255,255,255,.8);margin-top:8px}.form-card{padding:40px}.form-item{margin-bottom:28px}.form-label{display:block;font-size:14px;font-weight:600;color:#1a1a2e;margin-bottom:10px;letter-spacing:-.2px}.form-label .required{color:#ef4444}.form-input{width:100%;padding:16px 20px;border:2px solid #e5e7eb;border-radius:12px;font-size:15px;font-family:'Inter',sans-serif;transition:border-color .2s,background .2s;background:#f9fafb}.form-input:focus{outline:none;border-color:#10B981;background:#fff}.form-input::placeholder{color:#9ca3af}.form-input:hover{border-color:#d1d5db}.checkbox-group{display:flex;align-items:flex-start;gap:14px;padding:20px;background:#f9fafb;border-radius:12px;border:2px solid #e5e7eb;transition:border-color .2s,background .2s}.checkbox-group:hover{border-color:#10B981;background:#fff}.checkbox-group input[type=checkbox]{width:22px;height:22px;margin-top:2px;cursor:pointer;accent-color:#10B981}.checkbox-group label{font-size:14px;color:#374151;line-height:1.6;cursor:pointer;font-weight:500}.checkbox-group a{color:#10B981;text-decoration:none;font-weight:600}.checkbox-group a:hover{text-decoration:underline}.error{color:#ef4444;font-size:13px;margin-top:8px;font-weight:500}.hint{font-size:13px;color:#6b7280;margin-top:8px}.submit-section{margin-top:40px;padding-top:32px;border-top:2px solid #e5e7eb}.submit-btn{width:100%;background:linear-gradient(135deg,#04483F 0,#10B981 100%);color:#fff;border:none;padding:18px 32px;border-radius:12px;font-size:16px;font-weight:700;cursor:pointer;transition:background .2s;letter-spacing:-.2px}.submit-btn:hover{background:linear-gradient(135deg,#036655 0,#0d9e6e 100%)}.legal-note{text-align:center;font-size:13px;color:#6b7280;margin-top:20px;line-height:1.6}.success-message{background:linear-gradient(135deg,#10b981 0,#059669 100%);color:#fff;padding:24px 32px;border-radius:12px;margin:24px 0;font-weight:500;box-shadow:0 4px 14px rgba(16,185,129,.3)}
-@media(max-width:640px){.container{padding:20px 16px}.header{padding:32px 24px}.header h1{font-size:24px}.form-card{padding:28px 24px}.form-item{margin-bottom:24px}}
-</style></head>
+:root{--ink:#10231f;--muted:#566a65;--line:#dbe5e2;--field:#b9cac5;--bg:#f4f8f7;--card:#fff;--brand:#04483f;--brand-dark:#04352f;--mint:#00e89d;--error:#b42318;--radius:12px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;-webkit-text-size-adjust:100%}
+a{color:var(--brand);font-weight:600}
+.skip{position:absolute;left:-999px}
+.skip:focus{left:12px;top:12px;background:#fff;padding:10px 14px;border-radius:8px;z-index:9}
+.page{max-width:1080px;margin:0 auto;padding:32px 20px;display:grid;grid-template-columns:340px minmax(0,1fr);gap:28px;align-items:start}
+.intro{position:sticky;top:32px;background:linear-gradient(160deg,var(--brand-dark),var(--brand));color:#fff;border-radius:20px;padding:32px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;font-size:18px;margin-bottom:40px}
+.brand span.mark{width:52px;height:52px;border-radius:14px;background:#fff;display:grid;place-items:center}
+.brand img{width:36px;height:36px}
+h1{font-size:32px;line-height:1.15;letter-spacing:-.02em;margin-bottom:12px}
+.intro p{color:#cfe3de}
+main{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:36px;box-shadow:0 8px 30px rgba(4,72,63,.06)}
+fieldset{border:0;min-width:0;margin-bottom:32px}
+legend{font-size:18px;font-weight:700;margin-bottom:4px}
+.sub{font-size:14px;color:var(--muted);margin-bottom:18px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.full{grid-column:1/-1}
+.field{min-width:0}
+.field>label{display:flex;justify-content:space-between;gap:8px;font-size:14px;font-weight:600;margin-bottom:6px}
+.opt{font-weight:400;color:var(--muted)}
+.req{color:var(--error)}
+.field input:not([type=checkbox]):not([type=file]):not([type=hidden]),.field select,.field textarea{width:100%;min-height:48px;padding:11px 14px;font:inherit;font-size:16px;color:var(--ink);background:#fff;border:1px solid var(--field);border-radius:var(--radius);transition:border-color .15s,box-shadow .15s}
+.field input:focus,.field select:focus,.field textarea:focus{outline:2px solid transparent;border-color:var(--brand);box-shadow:0 0 0 4px rgba(0,232,157,.3)}
+.field input[type=file]{width:100%;font:inherit;font-size:14px;padding:14px;border:1.5px dashed var(--field);border-radius:var(--radius);background:var(--bg);cursor:pointer}
+.field input[type=file]::file-selector-button{font:inherit;font-weight:600;margin-right:12px;padding:8px 14px;border:0;border-radius:8px;background:var(--brand);color:#fff;cursor:pointer}
+.field input[type=file]:focus-visible,input[type=checkbox]:focus-visible,.btn:focus-visible,a:focus-visible{outline:3px solid var(--brand);outline-offset:3px}
+.field input[type=file] ~ a{font-size:13px}
+.hint{font-size:13px;color:var(--muted);margin-top:6px}
+.error,ul.errorlist{font-size:13px;font-weight:600;color:var(--error);margin-top:6px;list-style:none}
+.has-error input:not([type=checkbox]){border-color:var(--error)!important}
+.check{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border:1px solid var(--line);border-radius:var(--radius);margin-top:10px;font-size:14px}
+.check input{flex:none;width:22px;height:22px;accent-color:var(--brand);cursor:pointer}
+.check label{cursor:pointer}
+.has-error .check{border-color:var(--error)}
+.alert{padding:14px 16px;border-radius:var(--radius);margin-bottom:24px;font-size:14px;background:#fef3f2;border:1px solid #fecdca;color:var(--error)}
+.btn{width:100%;min-height:52px;border:0;border-radius:var(--radius);background:var(--brand);color:#fff;font:inherit;font-weight:700;font-size:16px;cursor:pointer}
+.btn:hover{background:var(--brand-dark)}
+.btn[aria-disabled=true]{opacity:.7;cursor:progress}
+.legal{font-size:12.5px;color:var(--muted);text-align:center;margin-top:14px}
+.done~form{display:none}
+.done{text-align:center;padding:48px 8px}
+.done .tick{width:64px;height:64px;margin:0 auto 20px;border-radius:50%;background:var(--mint);color:var(--brand-dark);font-size:32px;font-weight:700;display:grid;place-items:center}
+.done p{font-size:17px;margin-top:8px}
+footer{grid-column:1/-1;text-align:center;font-size:13px;color:var(--muted)}
+@media(max-width:860px){.page{grid-template-columns:minmax(0,1fr);gap:16px;padding:12px}.intro{position:static;padding:24px}.brand{margin-bottom:20px}h1{font-size:26px}main{padding:24px 18px}}
+@media(max-width:560px){.grid{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.intro p.share{display:inline-block;margin-bottom:14px;padding:6px 14px;border-radius:999px;background:var(--mint);color:var(--brand-dark);font-weight:700}
+.intro p.terms{margin-top:18px;font-size:13px}
+.intro p.terms a{color:#fff}
+.intro a:focus-visible{outline-color:var(--mint)}
+</style>
+</head>
 <body>
-<div class="container">
-    <div class="form-wrapper">
-        <div class="header">
-            <div class="logo">
-                <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <rect width="64" height="64" rx="12" fill="white" fill-opacity="0.2"/>
-                    <path d="M16 32L28 20L40 32L28 44L16 32Z" fill="white"/>
-                    <path d="M32 16L44 28L32 40L20 28L32 16Z" fill="white" fill-opacity="0.7"/>
-                    <circle cx="32" cy="32" r="8" fill="white"/>
-                </svg>
-            </div>
-            <h1>Join CoreLink Talent Pool</h1>
-            <p>Join our curated network of digital specialists</p>
-            <div class="tagline">CoreLink Digital Solutions — Providing cutting-edge digital marketing solutions</div>
-        </div>
-        <div class="form-card">
-            {% if messages %}
-                {% for message in messages %}
-                    <div class="success-message">{{ message }}</div>
-                {% endfor %}
-            {% else %}
-            <form method="post" enctype="multipart/form-data">
-                {% csrf_token %}
-                <div class="form-item">
-                    <label class="form-label">Full Legal Name <span class="required">*</span></label>
-                    {{ form.full_name }}
-                    {% if form.full_name.errors %}
-                        <div class="error">{{ form.full_name.errors.0 }}</div>
-                    {% endif %}
-                </div>
-                <div class="form-item">
-                    <label class="form-label">Professional Email Address <span class="required">*</span></label>
-                    {{ form.email }}
-                    {% if form.email.errors %}
-                        <div class="error">{{ form.email.errors.0 }}</div>
-                    {% endif %}
-                </div>
-                <div class="form-item">
-                    <label class="form-label">Primary Phone Number <span class="required">*</span></label>
-                    {{ form.phone_number }}
-                    {% if form.phone_number.errors %}
-                        <div class="error">{{ form.phone_number.errors.0 }}</div>
-                    {% endif %}
-                </div>
-                <div class="form-item">
-                    <label class="form-label">CoreLink Profile URL</label>
-                    {{ form.corelink_profile }}
-                    {% if form.corelink_profile.errors %}
-                        <div class="error">{{ form.corelink_profile.errors.0 }}</div>
-                    {% endif %}
-                </div>
-                <div class="form-item">
-                    <label class="form-label">LinkedIn Profile URL</label>
-                    {{ form.linkedin_profile }}
-                    {% if form.linkedin_profile.errors %}
-                        <div class="error">{{ form.linkedin_profile.errors.0 }}</div>
-                    {% endif %}
-                </div>
-                <div class="form-item">
-                    <label class="form-label">Portfolio/Behance URL</label>
-                    {{ form.portfolio_link }}
-                    {% if form.portfolio_link.errors %}
-                        <div class="error">{{ form.portfolio_link.errors.0 }}</div>
-                    {% endif %}
-                </div>
-                <div class="form-item">
-                    <label class="form-label">Upload CV (PDF, DOC, or DOCX - Max 10MB) <span class="required">*</span></label>
-                    {{ form.cv_file }}
-                    {% if form.cv_file.errors %}
-                        <div class="error">{{ form.cv_file.errors.0 }}</div>
-                    {% endif %}
-                    <div class="hint">Accepted formats: PDF, DOC, DOCX. Maximum file size: 10MB.</div>
-                </div>
-                <div class="form-item">
-                    <div class="checkbox-group">
-                        {{ consent_form.consent_terms }}
-                        <label>I have read, understood, and agree to the <a href="/terms/" target="_blank">Terms of Participation</a> <span class="required">*</span></label>
-                    </div>
-                    {% if consent_form.consent_terms.errors %}
-                        <div class="error">{{ consent_form.consent_terms.errors.0 }}</div>
-                    {% endif %}
-                </div>
-                <div class="form-item">
-                    <div class="checkbox-group">
-                        {{ consent_form.consent_privacy }}
-                        <label>I have read, understood, and agree to the <a href="/privacy/" target="_blank">Privacy Policy</a> <span class="required">*</span></label>
-                    </div>
-                    {% if consent_form.consent_privacy.errors %}
-                        <div class="error">{{ consent_form.consent_privacy.errors.0 }}</div>
-                    {% endif %}
-                </div>
-                <div class="submit-section">
-                    <button type="submit" class="submit-btn">Submit Application</button>
-                    <div class="legal-note">By clicking "Submit Application", you execute a legally binding electronic signature. Governed by the Laws of the Federal Democratic Republic of Ethiopia.</div>
-                </div>
-            </form>
-            {% endif %}
-        </div>
+<a class="skip" href="#content">Skip to the form</a>
+<div class="page">
+  <header class="intro">
+    <div class="brand"><span class="mark"><img src="data:image/png;base64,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" alt="" width="36" height="36"></span>CoreLink Digital</div>
+    <h1>Join as a Talent Partner</h1>
+    <p class="share">40% revenue share</p>
+    <p>We're looking for social media managers, digital marketers and other digital specialists to join the CoreLink Digital Talent Pool.</p>
+    <p class="terms">40% of the net agency fee on client projects, split if two specialists deliver together. Ad spend is excluded. Projects depend on client demand. <a href="/terms/" target="_blank" rel="noopener">See terms</a></p>
+  </header>
+
+  <main id="content">
+  {% comment %}A success message replaces the form. Any other message shows above the form.{% endcomment %}
+  {% for message in messages %}
+    {% if message.level_tag == "success" %}
+    <div class="done" role="status">
+      <div class="tick" aria-hidden="true">&#10003;</div>
+      <p>{{ message }}</p>
     </div>
+    {% else %}
+    <div class="alert" role="alert">{{ message }}</div>
+    {% endif %}
+  {% endfor %}
+    <form id="apply" method="post" enctype="multipart/form-data">
+      {% csrf_token %}
+      {% for hidden in form.hidden_fields %}{{ hidden }}{% endfor %}
+      {% if form.errors or consent_form.errors %}
+        <div class="alert" role="alert" tabindex="-1" id="summary">
+          <strong>Please check the highlighted fields.</strong> If you had chosen a CV, select it again.
+          {{ form.non_field_errors }}{{ consent_form.non_field_errors }}
+        </div>
+      {% endif %}
+
+      <fieldset>
+        <legend>Your details</legend>
+        <p class="sub">Fields marked <span class="req">*</span> are required.</p>
+        <div class="grid">
+          <div class="field full{% if form.full_name.errors %} has-error{% endif %}">
+            <label for="{{ form.full_name.id_for_label }}">Full legal name <span class="req" aria-hidden="true">*</span></label>
+            {{ form.full_name }}
+            {% if form.full_name.errors %}<p class="error">{{ form.full_name.errors.0 }}</p>{% endif %}
+          </div>
+          <div class="field{% if form.email.errors %} has-error{% endif %}">
+            <label for="{{ form.email.id_for_label }}">Professional email <span class="req" aria-hidden="true">*</span></label>
+            {{ form.email }}
+            {% if form.email.errors %}<p class="error">{{ form.email.errors.0 }}</p>{% endif %}
+          </div>
+          <div class="field{% if form.phone_number.errors %} has-error{% endif %}">
+            <label for="{{ form.phone_number.id_for_label }}">Primary phone number <span class="req" aria-hidden="true">*</span></label>
+            {{ form.phone_number }}
+            {% if form.phone_number.errors %}<p class="error">{{ form.phone_number.errors.0 }}</p>{% endif %}
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Your work</legend>
+        <p class="sub">Add any links that show what you do.</p>
+        <div class="grid">
+          <div class="field full{% if form.corelink_profile.errors %} has-error{% endif %}">
+            <label for="{{ form.corelink_profile.id_for_label }}">CoreLink profile URL <span class="opt">Optional</span></label>
+            {{ form.corelink_profile }}
+            {% if form.corelink_profile.errors %}<p class="error">{{ form.corelink_profile.errors.0 }}</p>{% endif %}
+          </div>
+          <div class="field{% if form.linkedin_profile.errors %} has-error{% endif %}">
+            <label for="{{ form.linkedin_profile.id_for_label }}">LinkedIn URL <span class="opt">Optional</span></label>
+            {{ form.linkedin_profile }}
+            {% if form.linkedin_profile.errors %}<p class="error">{{ form.linkedin_profile.errors.0 }}</p>{% endif %}
+          </div>
+          <div class="field{% if form.portfolio_link.errors %} has-error{% endif %}">
+            <label for="{{ form.portfolio_link.id_for_label }}">Portfolio or Behance URL <span class="opt">Optional</span></label>
+            {{ form.portfolio_link }}
+            {% if form.portfolio_link.errors %}<p class="error">{{ form.portfolio_link.errors.0 }}</p>{% endif %}
+          </div>
+          <div class="field full{% if form.cv_file.errors %} has-error{% endif %}">
+            <label for="{{ form.cv_file.id_for_label }}">Upload your CV <span class="req" aria-hidden="true">*</span></label>
+            {{ form.cv_file }}
+            <p class="hint">PDF, DOC or DOCX. Maximum 10MB.</p>
+            {% if form.cv_file.errors %}<p class="error">{{ form.cv_file.errors.0 }}</p>{% endif %}
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Consent</legend>
+        <div class="{% if consent_form.consent_terms.errors %}has-error{% endif %}">
+          <div class="check">
+            {{ consent_form.consent_terms }}
+            <label for="{{ consent_form.consent_terms.id_for_label }}">I have read, understood, and agree to the <a href="/terms/" target="_blank" rel="noopener">Terms of Participation</a> <span class="req" aria-hidden="true">*</span></label>
+          </div>
+          {% if consent_form.consent_terms.errors %}<p class="error">{{ consent_form.consent_terms.errors.0 }}</p>{% endif %}
+        </div>
+        <div class="{% if consent_form.consent_privacy.errors %}has-error{% endif %}">
+          <div class="check">
+            {{ consent_form.consent_privacy }}
+            <label for="{{ consent_form.consent_privacy.id_for_label }}">I have read, understood, and agree to the <a href="/privacy/" target="_blank" rel="noopener">Privacy Policy</a> <span class="req" aria-hidden="true">*</span></label>
+          </div>
+          {% if consent_form.consent_privacy.errors %}<p class="error">{{ consent_form.consent_privacy.errors.0 }}</p>{% endif %}
+        </div>
+      </fieldset>
+
+      <button type="submit" class="btn">Submit Application</button>
+      <p class="legal">By clicking "Submit Application", you execute a legally binding electronic signature. Governed by the Laws of the Federal Democratic Republic of Ethiopia.</p>
+    </form>
+
+  </main>
+  <footer>&copy; {% now "Y" %} CoreLink Digital</footer>
 </div>
-</body></html>
+<script>
+(function () {
+  var form = document.getElementById('apply');
+  if (!form) return;
+  function el(name) { return form.querySelector('[name="' + name + '"]'); }
+  function set(name, attrs) {
+    var node = el(name);
+    if (!node) return;
+    for (var key in attrs) if (!node.hasAttribute(key)) node.setAttribute(key, attrs[key]);
+  }
+  set('full_name', {autocomplete: 'name', autocapitalize: 'words'});
+  set('email', {autocomplete: 'email', inputmode: 'email', placeholder: 'name@example.com'});
+  set('phone_number', {autocomplete: 'tel', inputmode: 'tel', placeholder: '+251 9XX XXX XXX'});
+
+  ['corelink_profile', 'linkedin_profile', 'portfolio_link'].forEach(function (name) {
+    var node = el(name);
+    if (!node) return;
+    node.setAttribute('inputmode', 'url');
+    node.addEventListener('change', function () {
+      var v = node.value.trim();
+      if (v && !/^https?:\/\//i.test(v) && v.indexOf('.') > 0) node.value = 'https://' + v;
+    });
+  });
+
+  // Only reads the file size after a file is picked. The native picker is left untouched.
+  var cv = el('cv_file');
+  if (cv) cv.addEventListener('change', function () {
+    var file = cv.files && cv.files[0];
+    cv.setCustomValidity(file && file.size > 10 * 1024 * 1024 ? 'Your CV is larger than 10MB. Please choose a smaller file.' : '');
+    if (!cv.checkValidity()) cv.reportValidity();
+  });
+
+  var button = form.querySelector('.btn');
+  var label = button.textContent;
+  var sending = false;
+  form.addEventListener('submit', function (e) {
+    if (sending) { e.preventDefault(); return; }
+    sending = true;
+    button.setAttribute('aria-disabled', 'true');
+    button.textContent = 'Sending your application\u2026';
+  });
+  window.addEventListener('pageshow', function () {
+    sending = false;
+    button.removeAttribute('aria-disabled');
+    button.textContent = label;
+  });
+
+  form.querySelectorAll('.has-error input').forEach(function (i) { i.setAttribute('aria-invalid', 'true'); });
+  var summary = document.getElementById('summary');
+  if (summary) summary.focus();
+})();
+</script>
+</body>
+</html>

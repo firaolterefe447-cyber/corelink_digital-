@@ -1,0 +1,109 @@
+{% load static %}
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CoreLink Digital | Join Talent Pool</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;background:linear-gradient(135deg,#04483F 0,#10B981 100%);min-height:100vh;color:#1a1a2e;line-height:1.6}.container{max-width:700px;margin:0 auto;padding:40px 20px}.form-wrapper{background:#fff;border-radius:24px;box-shadow:0 20px 60px rgba(0,0,0,.3),0 8px 20px rgba(0,0,0,.15);overflow:hidden}.header{background:linear-gradient(135deg,#04483F 0,#10B981 100%);padding:40px;text-align:center}.logo{width:64px;height:64px;margin:0 auto 20px}.logo svg{width:100%;height:100%}.header h1{font-size:28px;font-weight:800;margin:0 0 8px;color:#fff;letter-spacing:-.3px}.header p{margin:0;opacity:.95;font-size:14px;color:#fff;font-weight:400}.tagline{font-size:13px;color:rgba(255,255,255,.8);margin-top:8px}.form-card{padding:40px}.form-item{margin-bottom:28px}.form-label{display:block;font-size:14px;font-weight:600;color:#1a1a2e;margin-bottom:10px;letter-spacing:-.2px}.form-label .required{color:#ef4444}.form-input{width:100%;padding:16px 20px;border:2px solid #e5e7eb;border-radius:12px;font-size:15px;font-family:'Inter',sans-serif;transition:border-color .2s,background .2s;background:#f9fafb}.form-input:focus{outline:none;border-color:#10B981;background:#fff}.form-input::placeholder{color:#9ca3af}.form-input:hover{border-color:#d1d5db}.checkbox-group{display:flex;align-items:flex-start;gap:14px;padding:20px;background:#f9fafb;border-radius:12px;border:2px solid #e5e7eb;transition:border-color .2s,background .2s}.checkbox-group:hover{border-color:#10B981;background:#fff}.checkbox-group input[type=checkbox]{width:22px;height:22px;margin-top:2px;cursor:pointer;accent-color:#10B981}.checkbox-group label{font-size:14px;color:#374151;line-height:1.6;cursor:pointer;font-weight:500}.checkbox-group a{color:#10B981;text-decoration:none;font-weight:600}.checkbox-group a:hover{text-decoration:underline}.error{color:#ef4444;font-size:13px;margin-top:8px;font-weight:500}.hint{font-size:13px;color:#6b7280;margin-top:8px}.submit-section{margin-top:40px;padding-top:32px;border-top:2px solid #e5e7eb}.submit-btn{width:100%;background:linear-gradient(135deg,#04483F 0,#10B981 100%);color:#fff;border:none;padding:18px 32px;border-radius:12px;font-size:16px;font-weight:700;cursor:pointer;transition:background .2s;letter-spacing:-.2px}.submit-btn:hover{background:linear-gradient(135deg,#036655 0,#0d9e6e 100%)}.legal-note{text-align:center;font-size:13px;color:#6b7280;margin-top:20px;line-height:1.6}.success-message{background:linear-gradient(135deg,#10b981 0,#059669 100%);color:#fff;padding:24px 32px;border-radius:12px;margin:24px 0;font-weight:500;box-shadow:0 4px 14px rgba(16,185,129,.3)}
+@media(max-width:640px){.container{padding:20px 16px}.header{padding:32px 24px}.header h1{font-size:24px}.form-card{padding:28px 24px}.form-item{margin-bottom:24px}}
+</style></head>
+<body>
+<div class="container">
+    <div class="form-wrapper">
+        <div class="header">
+            <div class="logo">
+                <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="64" height="64" rx="12" fill="white" fill-opacity="0.2"/>
+                    <path d="M16 32L28 20L40 32L28 44L16 32Z" fill="white"/>
+                    <path d="M32 16L44 28L32 40L20 28L32 16Z" fill="white" fill-opacity="0.7"/>
+                    <circle cx="32" cy="32" r="8" fill="white"/>
+                </svg>
+            </div>
+            <h1>Join CoreLink Talent Pool</h1>
+            <p>Join our curated network of digital specialists</p>
+            <div class="tagline">CoreLink Digital Solutions — Providing cutting-edge digital marketing solutions</div>
+        </div>
+        <div class="form-card">
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="success-message">{{ message }}</div>
+                {% endfor %}
+            {% else %}
+            <form method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+                <div class="form-item">
+                    <label class="form-label">Full Legal Name <span class="required">*</span></label>
+                    {{ form.full_name }}
+                    {% if form.full_name.errors %}
+                        <div class="error">{{ form.full_name.errors.0 }}</div>
+                    {% endif %}
+                </div>
+                <div class="form-item">
+                    <label class="form-label">Professional Email Address <span class="required">*</span></label>
+                    {{ form.email }}
+                    {% if form.email.errors %}
+                        <div class="error">{{ form.email.errors.0 }}</div>
+                    {% endif %}
+                </div>
+                <div class="form-item">
+                    <label class="form-label">Primary Phone Number <span class="required">*</span></label>
+                    {{ form.phone_number }}
+                    {% if form.phone_number.errors %}
+                        <div class="error">{{ form.phone_number.errors.0 }}</div>
+                    {% endif %}
+                </div>
+                <div class="form-item">
+                    <label class="form-label">CoreLink Profile URL</label>
+                    {{ form.corelink_profile }}
+                    {% if form.corelink_profile.errors %}
+                        <div class="error">{{ form.corelink_profile.errors.0 }}</div>
+                    {% endif %}
+                </div>
+                <div class="form-item">
+                    <label class="form-label">LinkedIn Profile URL</label>
+                    {{ form.linkedin_profile }}
+                    {% if form.linkedin_profile.errors %}
+                        <div class="error">{{ form.linkedin_profile.errors.0 }}</div>
+                    {% endif %}
+                </div>
+                <div class="form-item">
+                    <label class="form-label">Portfolio/Behance URL</label>
+                    {{ form.portfolio_link }}
+                    {% if form.portfolio_link.errors %}
+                        <div class="error">{{ form.portfolio_link.errors.0 }}</div>
+                    {% endif %}
+                </div>
+                <div class="form-item">
+                    <label class="form-label">Upload CV (PDF, DOC, or DOCX - Max 10MB) <span class="required">*</span></label>
+                    {{ form.cv_file }}
+                    {% if form.cv_file.errors %}
+                        <div class="error">{{ form.cv_file.errors.0 }}</div>
+                    {% endif %}
+                    <div class="hint">Accepted formats: PDF, DOC, DOCX. Maximum file size: 10MB.</div>
+                </div>
+                <div class="form-item">
+                    <div class="checkbox-group">
+                        {{ consent_form.consent_terms }}
+                        <label>I have read, understood, and agree to the <a href="/terms/" target="_blank">Terms of Participation</a> <span class="required">*</span></label>
+                    </div>
+                    {% if consent_form.consent_terms.errors %}
+                        <div class="error">{{ consent_form.consent_terms.errors.0 }}</div>
+                    {% endif %}
+                </div>
+                <div class="form-item">
+                    <div class="checkbox-group">
+                        {{ consent_form.consent_privacy }}
+                        <label>I have read, understood, and agree to the <a href="/privacy/" target="_blank">Privacy Policy</a> <span class="required">*</span></label>
+                    </div>
+                    {% if consent_form.consent_privacy.errors %}
+                        <div class="error">{{ consent_form.consent_privacy.errors.0 }}</div>
+                    {% endif %}
+                </div>
+                <div class="submit-section">
+                    <button type="submit" class="submit-btn">Submit Application</button>
+                    <div class="legal-note">By clicking "Submit Application", you execute a legally binding electronic signature. Governed by the Laws of the Federal Democratic Republic of Ethiopia.</div>
+                </div>
+            </form>
+            {% endif %}
+        </div>
+    </div>
+</div>
+</body></html>
