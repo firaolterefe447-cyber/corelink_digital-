@@ -19,9 +19,14 @@ from django.contrib import admin
 from django.urls import path, include
 from django.conf import settings
 from django.conf.urls.static import static
+from talent import views as talent_views
 
 urlpatterns = [
     path("admin/", admin.site.urls),
     path("", include("core.urls")),
     path("talent/", include("talent.urls")),
+    path("join/", talent_views.talent_join, name="join"),
+    path("join/success/", talent_views.talent_join_success, name="join_success"),
+    path("terms/", talent_views.talent_terms, name="terms"),
+    path("privacy/", talent_views.talent_privacy, name="privacy"),
 ] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT) + static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)

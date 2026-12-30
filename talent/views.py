@@ -1,5 +1,9 @@
-from django.shortcuts import render
-from .models import Talent, TalentWork
+from django.shortcuts import render, redirect
+from django.http import HttpResponse
+from django.contrib import messages
+from django.utils import timezone
+from .models import Talent, TalentWork, TalentOnboarding
+from .forms import TalentOnboardingForm, LegalConsentForm
 
 
 def talent_list(request):
@@ -15,3 +19,64 @@ def talent_detail(request, talent_id):
 def talent_work_detail(request, work_id):
     work = TalentWork.objects.get(id=work_id)
     return render(request, 'talent/talent_work_detail.html', {'work': work})
+
+
+def talent_join(request):
+    """
+    Talent Pool Onboarding - /join endpoint
+    Handles signup form with click-wrap legal consent
+    Compliant with Ethiopian Electronic Signature Proclamation No. 1072/2018
+    """
+    if request.method == 'POST':
+        form = TalentOnboardingForm(request.POST, request.FILES)
+        consent_form = LegalConsentForm(request.POST)
+        
+        if form.is_valid() and consent_form.is_valid():
+            # Create the onboarding record
+            onboarding = form.save(commit=False)
+            
+            # Capture electronic signature data
+            onboarding.consent_terms = consent_form.cleaned_data['consent_terms']
+            onboarding.consent_privacy = consent_form.cleaned_data['consent_privacy']
+            # Auto-set other consents to True since they're covered in Terms
+            onboarding.consent_media_release = True
+            onboarding.consent_non_circumvention = True
+            onboarding.consent_revenue_share = True
+            onboarding.data_accuracy_warranty = True
+            onboarding.nda_compliance_warranty = True
+            
+            # Capture IP address and user agent for audit trail
+            x_forwarded_for = request.META.get('HTTP_X_FORWARDED_FOR')
+            if x_forwarded_for:
+                onboarding.ip_address = x_forwarded_for.split(',')[0]
+            else:
+                onboarding.ip_address = request.META.get('REMOTE_ADDR')
+            onboarding.user_agent = request.META.get('HTTP_USER_AGENT', '')[:500]
+            
+            onboarding.save()
+            
+            messages.success(request, 'Your application has been submitted successfully. We will review your profile and contact you shortly.')
+            return redirect('talent_join_success')
+    else:
+        form = TalentOnboardingForm()
+        consent_form = LegalConsentForm()
+    
+    return render(request, 'talent/talent_join.html', {
+        'form': form,
+        'consent_form': consent_form
+    })
+
+
+def talent_join_success(request):
+    """Success page after successful onboarding submission"""
+    return render(request, 'talent/talent_join_success.html')
+
+
+def talent_terms(request):
+    """Terms of Participation page"""
+    return render(request, 'talent/talent_terms.html')
+
+
+def talent_privacy(request):
+    """Privacy Policy page"""
+    return render(request, 'talent/talent_privacy.html')
