@@ -143,7 +143,7 @@ MEDIA_URL = "/media/"
 if DEBUG:
     MEDIA_ROOT = BASE_DIR / "media"
 else:
-    MEDIA_ROOT = "/home/corelink/digital.corelink.et/media"
+    MEDIA_ROOT = "/home/corelink/corelink_digital/media"
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.0/ref/settings/#default-auto-field
