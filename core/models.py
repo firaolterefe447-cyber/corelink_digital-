@@ -12,3 +12,17 @@ class Client(models.Model):
 
     def __str__(self):
         return self.name
+
+
+class Contact(models.Model):
+    name_role = models.CharField(max_length=200)
+    company_link = models.CharField(max_length=500)
+    phone = models.CharField(max_length=50)
+    goal = models.CharField(max_length=200)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ['-created_at']
+
+    def __str__(self):
+        return f"{self.name_role} - {self.company_link}"

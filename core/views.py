@@ -1,5 +1,5 @@
 from django.shortcuts import render
-from .models import Client
+from .models import Client, Contact
 from talent.models import Talent
 
 def index(request):
@@ -29,4 +29,19 @@ def pricing(request):
     return render(request, 'core/pricing.html')
 
 def contact(request):
+    if request.method == 'POST':
+        name_role = request.POST.get('name_role')
+        company_link = request.POST.get('company_link')
+        phone = request.POST.get('phone')
+        goal = request.POST.get('goal')
+        
+        Contact.objects.create(
+            name_role=name_role,
+            company_link=company_link,
+            phone=phone,
+            goal=goal
+        )
+        
+        return render(request, 'core/contact.html', {'success': True})
+    
     return render(request, 'core/contact.html')
