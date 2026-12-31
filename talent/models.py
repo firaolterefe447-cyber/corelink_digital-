@@ -1,4 +1,5 @@
 from django.db import models
+import hashlib
 
 
 class Talent(models.Model):
@@ -61,6 +62,12 @@ class TalentOnboarding(models.Model):
     ip_address = models.GenericIPAddressField(null=True, blank=True, verbose_name="IP Address at Consent")
     user_agent = models.TextField(blank=True, verbose_name="Browser/User Agent")
     
+    # Document Version Control for Legal Proof
+    terms_document_hash = models.CharField(max_length=64, blank=True, verbose_name="Terms Document SHA-256 Hash")
+    privacy_document_hash = models.CharField(max_length=64, blank=True, verbose_name="Privacy Document SHA-256 Hash")
+    consent_agreement_snapshot = models.TextField(blank=True, verbose_name="Consent Agreement Snapshot")
+    consent_fingerprint = models.CharField(max_length=64, blank=True, verbose_name="Consent Fingerprint (SHA-256)")
+    
     # Data Verification
     data_accuracy_warranty = models.BooleanField(default=False, verbose_name="Warranty of Data Accuracy")
     nda_compliance_warranty = models.BooleanField(default=False, verbose_name="NDA Compliance Warranty")
@@ -88,3 +95,21 @@ class TalentOnboarding(models.Model):
         if self.consent_timestamp:
             return self.consent_timestamp.strftime("%Y-%m-%d %H:%M:%S UTC")
         return "N/A"
+    
+    def generate_consent_fingerprint(self):
+        """
+        Generate cryptographic fingerprint of consent for legal proof.
+        Combines: user identity + IP + timestamp + document hashes + consent states
+        Returns SHA-256 hash as hex string.
+        """
+        fingerprint_data = f"{self.full_name}|{self.email}|{self.ip_address}|{self.consent_timestamp}|{self.terms_document_hash}|{self.privacy_document_hash}|{self.consent_terms}|{self.consent_privacy}|{self.consent_media_release}|{self.consent_non_circumvention}|{self.consent_revenue_share}"
+        return hashlib.sha256(fingerprint_data.encode('utf-8')).hexdigest()
+    
+    def verify_consent_integrity(self):
+        """
+        Verify that the consent fingerprint matches current data.
+        Returns True if data is unchanged since consent, False otherwise.
+        """
+        if not self.consent_fingerprint:
+            return False
+        return self.generate_consent_fingerprint() == self.consent_fingerprint

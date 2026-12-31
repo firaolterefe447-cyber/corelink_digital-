@@ -30,7 +30,7 @@ class TalentOnboardingForm(forms.ModelForm):
             }),
             'phone_number': forms.TextInput(attrs={
                 'class': 'form-input',
-                'placeholder': '+251 9XX XXX XXX'
+                'placeholder': '0910111213 or 07...'
             }),
             'corelink_profile': forms.URLInput(attrs={
                 'class': 'form-input',
@@ -42,7 +42,7 @@ class TalentOnboardingForm(forms.ModelForm):
             }),
             'portfolio_link': forms.URLInput(attrs={
                 'class': 'form-input',
-                'placeholder': 'https://behance.net/your-portfolio'
+                'placeholder': 'https://your-portfolio.com'
             }),
             'cv_file': forms.FileInput(attrs={
                 'class': 'form-input',
